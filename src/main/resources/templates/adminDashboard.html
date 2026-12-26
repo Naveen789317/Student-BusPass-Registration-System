@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BusPass System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar h2 {
+            font-size: 1.4rem;
+        }
+
+        .btn-logout {
+            text-decoration: none;
+            color: #fca5a5;
+            border: 1.5px solid #fca5a5;
+            padding: 7px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1380px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 26px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 14px;
+        }
+
+        .update-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .update-form input[type="text"] {
+            flex: 1;
+            min-width: 260px;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .update-form input[type="text"]:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .current-update {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            color: #1e40af;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 1050px;
+        }
+
+        thead {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .badge-approved {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .action-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 220px;
+        }
+
+        .inline-form {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .inline-form input {
+            padding: 6px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.82rem;
+        }
+
+        .date-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .date-row input {
+            width: 50%;
+        }
+
+        .btn {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            color: #ffffff;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-blue { background: #2563eb; }
+        .btn-green { background: #059669; }
+        .btn-red { background: #dc2626; }
+        .btn-dark { background: #334155; }
+
+        .empty-state {
+            text-align: center;
+            padding: 36px;
+            color: #64748b;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>Admin Dashboard - BusPass System</h2>
+        <a th:href="@{/student/login}" class="btn-logout">Logout</a>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>Add Scrolling Update / Announcement</h3>
+            <form th:action="@{/admin/update}" method="post" class="update-form">
+                <input type="text" name="message" placeholder="Enter update headline to scroll on student dashboard..." required />
+                <button type="submit" class="btn btn-blue">Post Update</button>
+            </form>
+            <div th:if="${latestUpdate != null}" class="current-update">
+                <strong>Current Headline:</strong> <span th:text="${latestUpdate.message}"></span>
+            </div>
+        </div>
+		<div th:if="${latestUpdate != null}" class="current-update"
+		     style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+		    <div>
+		        <strong>Current Headline:</strong> <span th:text="${latestUpdate.message}"></span>
+		    </div>
+		    <a th:href="@{'/admin/update/delete/' + ${latestUpdate.id}}"
+		       onclick="return confirm('Delete this update?');"
+		       class="btn btn-red">Delete</a>
+		</div>
+
+        <div class="card">
+            <h3>All Student Bus Pass Applications</h3>
+
+            <div th:if="${#lists.isEmpty(applications)}" class="empty-state">
+                No bus pass applications submitted yet.
+            </div>
+
+            <div th:if="${!#lists.isEmpty(applications)}" class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>USN</th>
+                            <th>Name &amp; Contact</th>
+                            <th>College</th>
+                            <th>Route</th>
+                            <th>Fee</th>
+                            <th>Status &amp; Info</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="app : ${applications}">
+                            <td th:text="${app.usn}">-</td>
+                            <td>
+                                <strong th:text="${app.name}">Name</strong><br />
+                                <span th:text="${app.email}" style="color:#64748b; font-size:0.82rem;">email</span><br />
+                                <span th:text="${app.phone}" style="color:#64748b; font-size:0.82rem;">phone</span>
+                            </td>
+                            <td th:text="${app.collegeName}">-</td>
+                            <td>
+                                <span th:text="${app.fromLocation + ' → ' + app.toLocation}">Route</span>
+                                <div th:if="${app.via1 != null and !#strings.isEmpty(app.via1)}"
+                                     style="color:#64748b; font-size:0.8rem;"
+                                     th:text="'Via: ' + ${app.via1} + (${app.via2 != null and !#strings.isEmpty(app.via2)} ? ', ' + ${app.via2} : '')"></div>
+                            </td>
+                            <td th:text="'&#8377;' + ${app.fee}">-</td>
+                            <td>
+                                <span th:if="${#strings.equalsIgnoreCase(app.status, 'Pending')}"
+                                      class="badge badge-pending">Pending</span>
+                                <span th:if="${#strings.equalsIgnoreCase(app.status, 'Approved')}"
+                                      class="badge badge-approved">Approved</span>
+                                <span th:if="${#strings.equalsIgnoreCase(app.status, 'Rejected')}"
+                                      class="badge badge-rejected">Rejected</span>
+
+                                <div th:if="${app.validFrom != null and !#strings.isEmpty(app.validFrom)}"
+                                     style="margin-top:6px; font-size:0.8rem; color:#15803d;">
+                                    <span th:text="${app.validFrom + ' to ' + app.validTo}"></span>
+                                </div>
+
+                                <div th:if="${app.rejectionReason != null and !#strings.isEmpty(app.rejectionReason)}"
+                                     style="margin-top:6px; font-size:0.8rem; color:#b91c1c;">
+                                    <strong>Reason:</strong> <span th:text="${app.rejectionReason}"></span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-stack">
+                                    <form th:action="@{/admin/approve}" method="post" class="inline-form">
+                                        <input type="hidden" name="usn" th:value="${app.usn}" />
+                                        <div class="date-row">
+                                            <input type="date" name="validFrom" th:value="${app.validFrom}" title="Valid From" required />
+                                            <input type="date" name="validTo" th:value="${app.validTo}" title="Valid To" required />
+                                        </div>
+                                        <button type="submit" class="btn btn-green">Approve</button>
+                                    </form>
+
+                                    <form th:action="@{/admin/reject}" method="post" class="inline-form">
+                                        <input type="hidden" name="usn" th:value="${app.usn}" />
+                                        <input type="text" name="rejectionReason" placeholder="Reason for rejection" required />
+                                        <button type="submit" class="btn btn-red">Reject</button>
+                                    </form>
+
+                                    <a th:href="@{'/admin/delete/' + ${app.usn}}"
+                                       onclick="return confirm('Delete this application permanently?');"
+                                       class="btn btn-dark">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Status - BusPass System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .status-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 580px;
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .status-card h2 {
+            color: #0f172a;
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+        }
+
+        .success-msg {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .reason-box {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+
+        .badge-approved {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+
+        .badge-rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+        }
+
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0 26px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .details-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .details-table td:first-child {
+            font-weight: 600;
+            color: #475569;
+            width: 40%;
+        }
+
+        .details-table td:last-child {
+            color: #0f172a;
+        }
+
+        .message-text {
+            color: #475569;
+            font-size: 1rem;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            margin: 6px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-blue {
+            background: #2563eb;
+        }
+
+        .btn-blue:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-green {
+            background: #059669;
+        }
+
+        .btn-green:hover {
+            background: #047857;
+        }
+
+        .btn-red {
+            background: #dc2626;
+        }
+
+        .btn-red:hover {
+            background: #b91c1c;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .btn, .success-msg {
+                display: none;
+            }
+            .status-card {
+                box-shadow: none;
+                border: 2px solid #0f172a;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="status-card">
+        <h2>Bus Pass Application Status</h2>
+
+        <div th:if="${success}" th:text="${success}" class="success-msg"></div>
+
+        <div th:if="${passApp == null}">
+            <p class="message-text">You have not submitted a bus pass application yet.</p>
+            <a th:href="@{/pass/apply}" class="btn btn-blue">Apply for Bus Pass</a>
+        </div>
+
+        <div th:if="${passApp != null}">
+            <span th:if="${#strings.equalsIgnoreCase(passApp.status, 'Pending')}"
+                  class="badge badge-pending">Pending</span>
+
+            <span th:if="${#strings.equalsIgnoreCase(passApp.status, 'Approved')}"
+                  class="badge badge-approved">Approved</span>
+
+            <span th:if="${#strings.equalsIgnoreCase(passApp.status, 'Rejected')}"
+                  class="badge badge-rejected">Rejected</span>
+
+            <table class="details-table">
+                <tr>
+                    <td>USN</td>
+                    <td th:text="${passApp.usn}">-</td>
+                </tr>
+                <tr>
+                    <td>Name</td>
+                    <td th:text="${passApp.name}">-</td>
+                </tr>
+                <tr>
+                    <td>College</td>
+                    <td th:text="${passApp.collegeName}">-</td>
+                </tr>
+                <tr>
+                    <td>Route</td>
+                    <td th:text="${passApp.fromLocation + ' to ' + passApp.toLocation}">-</td>
+                </tr>
+                <tr>
+                    <td>Fee</td>
+                    <td th:text="'&#8377;' + ${passApp.fee}">-</td>
+                </tr>
+                <tr th:if="${#strings.equalsIgnoreCase(passApp.status, 'Approved') and passApp.validFrom != null}">
+                    <td>Valid From</td>
+                    <td th:text="${passApp.validFrom}">-</td>
+                </tr>
+                <tr th:if="${#strings.equalsIgnoreCase(passApp.status, 'Approved') and passApp.validTo != null}">
+                    <td>Valid To</td>
+                    <td th:text="${passApp.validTo}">-</td>
+                </tr>
+            </table>
+
+            <p th:if="${#strings.equalsIgnoreCase(passApp.status, 'Pending')}" class="message-text">
+                Your application is under review by the admin. Please check back soon.
+            </p>
+
+            <div th:if="${#strings.equalsIgnoreCase(passApp.status, 'Approved')}">
+                <p class="message-text">Congratulations! Your bus pass has been approved.</p>
+                <a th:href="@{/pass/epass}" class="btn btn-green">Download E-Pass</a>
+            </div>
+
+            <div th:if="${#strings.equalsIgnoreCase(passApp.status, 'Rejected')}">
+                <div th:if="${passApp.rejectionReason != null and !#strings.isEmpty(passApp.rejectionReason)}" class="reason-box">
+                    <strong>Rejection Reason:</strong> <span th:text="${passApp.rejectionReason}"></span>
+                </div>
+                <p class="message-text">Your application was rejected. Please update your details and re-apply.</p>
+                <a th:href="@{/pass/reapply}" class="btn btn-red">Re-apply Now</a>
+            </div>
+        </div>
+
+        <div>
+            <a th:href="@{/student/login}" class="btn btn-blue">Back to Login</a>
+        </div>
+    </div>
+
+</body>
+</html>

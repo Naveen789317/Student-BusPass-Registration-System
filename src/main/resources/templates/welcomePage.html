@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pass Registration System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.80)),
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1920&q=80')
+                        no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .hero-container {
+            max-width: 1050px;
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 45px 30px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            color: #f8fafc;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .image-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .image-card {
+            width: 280px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-card p {
+            background: rgba(15, 23, 42, 0.85);
+            padding: 10px;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 14px 40px;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: scale(1.04);
+            box-shadow: 0 12px 26px rgba(37, 99, 235, 0.6);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .image-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-container">
+        <h1>Student BusPass Registration System</h1>
+        <p class="subtitle">Fast, paperless, and easy bus pass registration for students.</p>
+
+        <div class="image-gallery">
+            <div class="image-card">
+                <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=600&q=80" alt="City Bus">
+                <p>Daily Campus Commute</p>
+            </div>
+            <div class="image-card">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Students">
+                <p>Easy Student Registration</p>
+            </div>
+            <div class="image-card">
+                <img src="https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=600&q=80" alt="Bus Travel">
+                <p>Safe &amp; Reliable Travel</p>
+            </div>
+        </div>
+
+        <!-- Clicking opens the Registration page by default -->
+        <a th:href="@{/student/register}" class="btn-primary">Signup / Login</a>
+    </div>
+
+</body>
+</html>

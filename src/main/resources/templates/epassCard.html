@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student E-Pass Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #1e293b;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* PAN-card aspect ratio (85.6mm x 54mm scaled up) */
+        .epass-card {
+            width: 560px;
+            height: 350px;
+            background: #f8fafc;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            border: 1.5px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top sky-blue header */
+        .card-header {
+            background: linear-gradient(90deg, #b8ddf5, #cde8f9, #b8ddf5);
+            height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 2px solid #94a3b8;
+        }
+
+        .hologram-badge {
+            position: absolute;
+            left: 22px;
+            width: 78px;
+            height: 78px;
+            background: linear-gradient(135deg, #cbd5e1, #f1f5f9, #94a3b8);
+            border: 1px solid #64748b;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #334155;
+            letter-spacing: 0.5px;
+        }
+
+        .center-emblem {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 2px solid #334155;
+            background: #b8ddf5;
+            padding: 6px;
+        }
+
+        .emblem-title {
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin: 3px 0;
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            padding: 12px 16px;
+            gap: 14px;
+            background: #f8fafc;
+        }
+
+        .details-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .detail-row {
+            border-bottom: 1px solid #94a3b8;
+            padding: 4px 2px;
+            font-size: 0.92rem;
+            color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .detail-row strong {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* Photo placed where QR code appears */
+        .photo-section {
+            width: 132px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-box {
+            width: 122px;
+            height: 148px;
+            border: 2px solid #334155;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .usn-mini {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+
+        .actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 14px;
+        }
+
+        .btn {
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            color: #ffffff;
+        }
+
+        .btn-green { background: #059669; }
+        .btn-green:hover { background: #047857; }
+        .btn-blue { background: #2563eb; }
+        .btn-blue:hover { background: #1d4ed8; }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .actions {
+                display: none;
+            }
+            .epass-card {
+                box-shadow: none;
+                border: 1.5px solid #0f172a;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="epass-card">
+        <div class="card-header">
+            <div class="hologram-badge">
+                VALID<br/>STUDENT<br/>PASS
+            </div>
+
+            <div class="center-emblem">
+                <span style="font-size: 1.3rem;">&#127891;</span>
+                <span class="emblem-title">STUDENT PASS</span>
+                <span style="font-size: 1.2rem;">&#128652;</span>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="details-section">
+                <div class="detail-row">
+                    <strong>Name :</strong> <span th:text="${passApp.name}">Student Name</span>
+                </div>
+                <div class="detail-row">
+                    <strong>From :</strong> <span th:text="${passApp.fromLocation}">Source</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Via 1 :</strong> <span th:text="${passApp.via1 != null and !#strings.isEmpty(passApp.via1) ? passApp.via1 : '-'}">-</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Via 2 :</strong> <span th:text="${passApp.via2 != null and !#strings.isEmpty(passApp.via2) ? passApp.via2 : '-'}">-</span>
+                </div>
+                <div class="detail-row">
+                    <strong>To :</strong> <span th:text="${passApp.toLocation}">Destination</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Valid Date :</strong>
+                    <span th:text="${passApp.validFrom + ' to ' + passApp.validTo}">-</span>
+                </div>
+                <div class="detail-row">
+                    <strong>USN :</strong> <span th:text="${passApp.usn}">-</span>
+                </div>
+            </div>
+
+            <div class="photo-section">
+                <div class="photo-box">
+                    <img th:src="${passApp.photoUrl}" alt="Student Photo" />
+                </div>
+                <div class="usn-mini" th:text="${passApp.usn}">USN</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button type="button" onclick="window.print()" class="btn btn-green">Print / Save as PDF</button>
+        <a th:href="@{/pass/status}" class="btn btn-blue">Back to Status</a>
+    </div>
+
+</body>
+</html>

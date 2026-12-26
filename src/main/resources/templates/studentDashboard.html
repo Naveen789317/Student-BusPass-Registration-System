@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - BusPass System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .navbar h2 {
+            font-size: 1.4rem;
+            color: #f8fafc;
+        }
+
+        .btn-logout {
+            text-decoration: none;
+            color: #f87171;
+            border: 1.5px solid #f87171;
+            padding: 7px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .btn-logout:hover {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .ticker-bar {
+            background: #f59e0b;
+            color: #0f172a;
+            font-weight: 600;
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 18s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .dashboard-container {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .welcome-box {
+            margin-bottom: 40px;
+        }
+
+        .welcome-box h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+
+        .welcome-box p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .action-card {
+            background: #ffffff;
+            color: #1e293b;
+            border-radius: 16px;
+            padding: 36px 26px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 38px rgba(0, 0, 0, 0.4);
+        }
+
+        .action-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .action-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .btn-action {
+            display: inline-block;
+            text-decoration: none;
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            transition: background 0.25s ease;
+        }
+
+        .btn-blue {
+            background: #2563eb;
+        }
+
+        .btn-blue:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-green {
+            background: #059669;
+        }
+
+        .btn-green:hover {
+            background: #047857;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>Student BusPass Portal</h2>
+        <a th:href="@{/student/login}" class="btn-logout">Logout</a>
+    </div>
+
+    <div th:if="${latestUpdate != null and latestUpdate.message != null}" class="ticker-bar">
+        <span class="ticker-text" th:text="'UPDATE: ' + ${latestUpdate.message}"></span>
+    </div>
+
+    <div class="dashboard-container">
+        <div class="welcome-box">
+            <h1>Welcome, <span th:text="${student != null ? student.name : 'Student'}">Student</span></h1>
+            <p>Apply for a new bus pass or track your current application status.</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="action-card">
+                <h3>Pass Registration Form</h3>
+                <p>Fill out your USN, college details, bus route, and document links to submit a new pass application.</p>
+                <a th:href="@{/pass/apply}" class="btn-action btn-blue">Open Registration Form</a>
+            </div>
+
+            <div class="action-card">
+                <h3>View Application Status</h3>
+                <p>Check whether your bus pass application is Pending, Approved (download E-Pass), or Rejected.</p>
+                <a th:href="@{/pass/status}" class="btn-action btn-green">View Status</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
