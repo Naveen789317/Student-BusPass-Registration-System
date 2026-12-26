@@ -1,39 +1,43 @@
 # 🚌 Student Bus Pass Registration System
 
-A full-stack **Spring Boot** web application that digitizes the student bus pass registration, verification, approval, and e-pass generation workflow. Students can register, submit pass applications with supporting documents, track approval status, re-apply if rejected, and download a printable e-pass—while administrators review and approve/reject requests from a centralized dashboard.
+A full-stack web application built with **Spring Boot**, **Thymeleaf**, **Hibernate (JPA)**, and **MySQL** that digitizes student bus pass applications, admin approvals, status tracking, and printable E-Pass generation.
 
 ---
 
 ## 🌐 Live Demo
 
-* **Welcome / Home Page:** [https://student-buspass-registration-system.onrender.com/student/](https://student-buspass-registration-system.onrender.com/student/)
+* **Welcome Page:** [https://student-buspass-registration-system.onrender.com/student/](https://student-buspass-registration-system.onrender.com/student/)
 * **Login Page:** [https://student-buspass-registration-system.onrender.com/student/login](https://student-buspass-registration-system.onrender.com/student/login)
 
-> *Note: Hosted on Render's Free Tier. The service sleeps after 15 minutes of inactivity, so the first request after a break may take ~50–60 seconds to wake up.*
+> **Note:** Hosted on Render's free tier, so the first request after ~15 minutes of inactivity may take **50–60 seconds** to wake up.
 
 ---
 
 ## 🏗️ System Architecture & Workflow
 
-![Student Bus Pass Registration System Architecture](Screenshot%202026-12-24%20221439.png)
+![Student Bus Pass Registration System Architecture](./architecture.png)
 
 ### Application Flow
-1. **Home Page:** Landing page with Login / Sign Up options.
+1. **Home Page:** Landing page with **Login / SignUp** options.
 2. **Student Dashboard:**
-   * **Registration Form:** Submit personal details (Name, USN, College Name, Aadhaar Number, Phone, Email, Father's & Mother's Name), route details (From, To, Via 1, Via 2), fee, and document uploads (Photo, College Fee Receipt, College ID / Govt ID).
-   * **Check Status:** View real-time status (`Approved` / `Rejected`). If rejected, students can use the **Re-apply** option.
-   * **Download E-BusPass:** Access and print the generated digital bus pass containing student details, photo, route, and validity date.
-3. **Admin Dashboard:** View incoming Bus Pass Requests with validity dates and take action to **Approve** or **Reject** applications.
+   * **Registration Form:** Submit personal details (Name, USN, College Name, Aadhar Number, Phone, Email, Parents' Names), route details (From, Via 1, Via 2, To), fee, and document uploads (Photo, College Fee Receipt, College ID / Govt ID).
+   * **Check Status:** View real-time application status (**Approved** / **Rejected**) with a **Re-apply** option if rejected.
+   * **Download E-BusPass:** View and print the generated digital E-Pass displaying student details, photo, route, and validity date.
+3. **Admin Dashboard:**
+   * View all incoming bus pass requests with validity dates.
+   * **Approve** or **Reject** student applications in one click.
 
 ---
 
 ## ✨ Key Features
 
-* **Role-Based Access:** Separate workflows for **Students** and **Admins**.
-* **End-to-End Pass Management:** Registration, application submission, document upload, status tracking, and re-application support.
-* **Printable E-Pass:** Generates a clean, ready-to-print digital bus pass upon approval.
-* **Cloud Database Integration:** Persistent MySQL-compatible storage using **TiDB Cloud Starter** with automatic table creation via Hibernate.
-* **Containerized Deployment:** Packaged as a Dockerized `.war` application and deployed live on **Render**.
+* **Student Authentication:** Secure registration and login system with role-based access (`STUDENT` / `ADMIN`).
+* **Online Pass Application:** Complete multi-field bus pass registration form with route selection (`From`, `Via 1`, `Via 2`, `To`) and document uploads.
+* **Application Status Tracking:** Students can check whether their pass is Approved or Rejected and re-apply if needed.
+* **Printable E-Pass:** Generates a clean, ready-to-print digital bus pass containing the student's photo, USN, route, and valid date.
+* **Admin Panel:** Dedicated dashboard for administrators to review requests and approve/reject passes.
+* **Announcements:** Database-backed announcement table for sharing updates with students.
+* **Cloud Deployed:** Live 24/7 (with auto-sleep on idle) using **Render** (Docker) and **TiDB Cloud** (MySQL-compatible serverless database).
 
 ---
 
@@ -41,42 +45,36 @@ A full-stack **Spring Boot** web application that digitizes the student bus pass
 
 | Layer | Technology |
 | :--- | :--- |
-| **Backend** | Java 17, Spring Boot (Spring MVC, Spring Data JPA, Hibernate) |
-| **Frontend** | Thymeleaf, HTML5, CSS3, Bootstrap, JavaScript |
-| **Database** | MySQL (Local Development) / TiDB Cloud Starter — AWS Singapore (Production) |
-| **Build & Packaging** | Maven (`.war` packaging) |
-| **Containerization** | Docker (`maven:3.9-eclipse-temurin-17` & `eclipse-temurin:17-jre`) |
-| **Hosting** | Render (Web Service, Free Tier) |
+| **Backend** | Java 17, Spring Boot, Spring MVC, Spring Data JPA (Hibernate) |
+| **Frontend** | Thymeleaf, HTML5, CSS3, JavaScript |
+| **Database** | MySQL (Local) / TiDB Cloud Starter (Production) |
+| **Build Tool** | Maven (`.war` packaging) |
+| **Containerization** | Docker (Eclipse Temurin 17 JRE) |
+| **Hosting** | Render (Web Service) + TiDB Cloud (Database) |
+| **IDE & Tools** | Spring Tool Suite (STS), Git, GitHub |
 
 ---
 
 ## 🗄️ Database Schema (`studentPass_db`)
 
-Hibernate automatically creates the following tables on startup:
-
-* **`student_details`** — Stores user accounts (`id`, `name`, `email`, `password`, `phone`, `role`).
-* **`pass_application`** — Stores student bus pass applications, route details, uploaded document info, validity dates, and approval status.
-* **`announcement`** — Stores notices and announcements.
-
----
-
-## ⚙️ Environment Variables (Production)
-
-To run this application on Render or any cloud platform with TiDB Cloud, configure these three environment variables:
-
-| Key | Description |
+| Table | Purpose |
 | :--- | :--- |
-| `DB_URL` | `jdbc:mysql://<TIDB_HOST>:4000/studentPass_db?sslMode=VERIFY_IDENTITY&useSSL=true&requireSSL=true` |
-| `DB_USERNAME` | Your TiDB Cloud database username |
-| `DB_PASSWORD` | Your TiDB Cloud database password |
+| `student_details` | Stores student & admin accounts (`id`, `name`, `email`, `password`, `phone`, `role`) |
+| `pass_application` | Stores submitted bus pass applications, routes, documents, and approval status |
+| `announcement` | Stores system announcements visible to students |
 
 ---
 
-## 💻 Running Locally
+## ⚙️ Run Locally
 
-1. **Clone the repository:**
+### Prerequisites
+* Java 17+
+* Maven
+* MySQL Server
+* Spring Tool Suite (STS) or IntelliJ / Eclipse
+
+### Steps
+1. **Clone the repository**
    ```bash
    git clone [https://github.com/Naveen789317/Student-BusPass-Registration-System.git](https://github.com/Naveen789317/Student-BusPass-Registration-System.git)
    cd Student-BusPass-Registration-System
-   👨‍💻 Author
-Chinnathimmannagari Naveen Kumar Reddy
